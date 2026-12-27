@@ -10,7 +10,8 @@ def variants():
     c["addbacks"].append({"name": "Insurance payout", "category": "one_time", "evidence": "C", "amounts": [0, -30000, -25000]})
     for y in c["years"]: y["buyerEbitda"] = 90000
     c["years"][-1].pop("ownerComp")
-    return {"expansion_with_reductions": c, "sample": SAMPLE, "realestate": a, "buyout_no_addbacks": b}
+    v = copy.deepcopy(SAMPLE); v["deal"].update(veteranBuyer=True, loanDate="2027-03-01", minorityEquity=10000)
+    return {"expansion_with_reductions": c, "veteran": v, "sample": SAMPLE, "realestate": a, "buyout_no_addbacks": b}
 
 @pytest.mark.parametrize("name", list(variants()))
 def test_workbook_formulas_match_engine(tmp_path, name):

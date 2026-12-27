@@ -17,7 +17,7 @@ function input() {
   const yr = (l, e) => ({ label: l, revenue: 0, netIncome: e, ownerComp: num('comp') ?? 0 });
   const years = []; if (num('e1') !== undefined) years.push(yr('Prior year', num('e1'))); years.push(yr('Last year', num('e2')));
   return { deal: { type: $('type').value, price: num('price'), realEstateValue: num('re') ?? 0, workingCapital: num('wc') ?? 0, closingCosts: num('cc') ?? 0, rate: (num('rate') ?? 0) / 100, buyerCash: num('cash'),
-      sellerNote: { amount: num('note') ?? 0, standby: $('sb').value, rate: 0.06, termYears: 10 }, earnout: $('earn').checked, sellerStays: $('stay').checked },
+      sellerNote: { amount: num('note') ?? 0, standby: $('sb').value, rate: 0.06, termYears: 10 }, veteranBuyer: $('vet').checked, earnout: $('earn').checked, sellerStays: $('stay').checked },
     replacementSalary: num('sal') ?? 0, years,
     addbacks: [{ name: 'Documented', category: 'personal', evidence: 'A', amounts: years.map(() => good) }, { name: 'Undocumented', category: 'personal', evidence: 'C', amounts: years.map(() => soft) }] };
 }

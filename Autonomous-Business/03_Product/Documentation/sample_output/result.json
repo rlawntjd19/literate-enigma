@@ -1,6 +1,6 @@
 {
  "ok": true,
- "rules": "SOP 50 10 8.1 (effective 2026-10-01)",
+ "rules": "SOP 50 10 8.1 (effective 2026-10-01), as revised by Procedural Notice 5000-883564",
  "creditType": "initial",
  "min": 1.25,
  "structure": {
@@ -8,6 +8,7 @@
   "uses": 1785000,
   "bpp": 1650000,
   "required": 178500,
+  "limitedShare": 0.5,
   "limited": 165000,
   "limitedCounted": 89250,
   "cashNeeded": 89250,
@@ -236,7 +237,7 @@
   {
    "level": "watch",
    "title": "Standby or minority money over the cap",
-   "detail": "Only $89,250 of $165,000 counts, because limited sources may supply no more than half the required injection.",
+   "detail": "Only $89,250 of $165,000 counts, because limited sources may supply no more than half the required injection. If veterans will own at least half of the business, they can supply all of it until September 30, 2027.",
    "cite": "App. 15, C.2.a"
   },
   {

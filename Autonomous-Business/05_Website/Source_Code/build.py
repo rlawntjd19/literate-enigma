@@ -27,7 +27,7 @@ for a in ("privacy", "terms", "refunds"):
     if prod and "draft" in t.lower(): sys.exit(f"{a}.md is still marked as a draft")
     (out / f"{a}.html").write_text(page(t, d, f'<div class="band"><article>{b}</article></div>'))
 ix = (H / "index.body.html").read_text()
-for k, v in {**{k: str(v) for k, v in C["prices"].items()}, "order": order, "orderline": line, "guides": guides, "sop": esc(C["sop"])}.items(): ix = ix.replace(f"@{k}@", v)
+for k, v in {**{k: str(v) for k, v in C["prices"].items()}, "order": order, "orderline": line, "guides": guides, "sop": esc(C["sop"]), "vetnotice": esc(C["veteranNotice"])}.items(): ix = ix.replace(f"@{k}@", v)
 (out / "index.html").write_text(page("PencilScreen", "Tests whether a small-business purchase price meets SBA 7(a) coverage and equity rules. Enter price, earnings and add-backs to see debt service coverage, the highest price that works and rule conflicts. A deal calculator with pricing, a sample report and guides.", ix, '<script type="module" src="tool.js"></script>'))
 P = H.parents[1] / "03_Product"; shutil.copy(P / "Source_Code/engine.mjs", out / "engine.mjs"); shutil.copy(H / "style.css", out); shutil.copy(H / "tool.js", out); shutil.copy(P / "Documentation/PencilScreen_intake_template.xlsx", out / "intake-template.xlsx")
 s = (P / "Documentation/sample_output/memo.html").read_text(); s = re.sub(r"<!doctype html><meta charset=utf-8><title>.*?</title>", '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Sample report</title><meta name="claude:search" content="A sample PencilScreen report for a fictional company, showing coverage, funding, adjusted earnings, findings and a document list."><meta name="viewport" content="width=device-width,initial-scale=1">', s)

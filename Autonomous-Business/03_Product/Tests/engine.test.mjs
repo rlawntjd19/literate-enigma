@@ -46,7 +46,7 @@ test('blockers force restructure', () => {
   assert.equal(screen(base({ deal: { type: 'expansion', buyerNaics: '238220', targetNaics: '238210' } })).verdict, 'pencils'); });
 test('data mismatch flags', () => { const i = base(); i.years[2].booksRevenue = 1100000; i.years[1].deposits = 800000; const r = screen(i); assert.ok(has(r, 'books do not match') && has(r, 'bank deposits')); });
 test('invalid input returns errors, never numbers', () => {
-  for (const b of [{}, { deal: {} }, base({ deal: { price: 0 } }), base({ deal: { rate: 10 } }), base({ deal: { price: NaN } }), base({ years: [] }), base({ addbacks: [{ name: 'x', evidence: 'A', amounts: [1] }] }), base({ deal: { workingCapital: -5 } })])
+  for (const b of [{}, { deal: {} }, base({ deal: { price: 0 } }), base({ deal: { rate: 10 } }), base({ deal: { price: NaN } }), base({ years: [] }), base({ addbacks: [{ name: 'x', evidence: 'A', amounts: [1] }] }), base({ deal: { workingCapital: -5 } }), base({ deal: { loanDate: '3/1/2027' } }), base({ deal: { loanDate: '2027-13-01' } })])
     { const r = screen(b); assert.equal(r.ok, false); assert.ok(r.errors.length); } });
 test('loss-making target gives zero max price', () => { const i = base(); i.years.forEach((y) => (y.netIncome = -500000)); const r = screen(i); assert.equal(r.cases.strict.maxPrice, 0); assert.equal(r.verdict, 'does_not_pencil'); });
 
@@ -81,3 +81,16 @@ test('a buyout by a recent employee follows Initial Acquisition credit standards
   const run = (o) => screen(base({ years: base().years.map((y) => ({ ...y, netIncome: 900000 })), deal: { type: 'buyout', price: 3500000, sellerStays: true, ...o } }));
   assert.ok(run({ newOwnerMonths: 6 }).qoeRequired); assert.notEqual(run({ newOwnerMonths: 6 }).verdict, 'restructure'); assert.equal(run({ newOwnerMonths: 6 }).structure.required, 360000);
   assert.ok(!run({ newOwnerMonths: 30 }).qoeRequired); assert.ok(!run({ newOwnerMonths: 6, newOwnerControls: false }).qoeRequired); assert.ok(has(run({}), '24 months not confirmed')); });
+
+// SBA Procedural Notice 5000-883564, effective 2026-11-11.
+test('veteran buyers can fill the whole injection from standby notes and minority equity, within the dates', () => {
+  const d = (o) => ({ type: 'initial', price: 1000000, rate: .1, veteranBuyer: true, loanDate: '2027-03-01', sellerNote: { amount: 150000, standby: 'full' }, ...o });
+  assert.equal(structure(d()).cashNeeded, 0); assert.equal(structure(d()).loan, 850000); assert.equal(structure(d()).required, 100000);
+  assert.equal(structure(d({ veteranBuyer: false })).cashNeeded, 50000);
+  for (const [loanDate, cash] of [['2026-11-10', 50000], ['2026-11-11', 0], ['2027-09-30', 0], ['2027-10-01', 50000]]) assert.equal(structure(d({ loanDate })).cashNeeded, cash, loanDate);
+  assert.equal(structure(d({ sellerNote: { amount: 150000, standby: 'none', rate: .06 } })).cashNeeded, 100000);
+  assert.equal(structure(d({ sellerNote: { amount: 40000, standby: 'full' }, minorityEquity: 30000 })).cashNeeded, 30000); });
+test('the veteran rule is explained, and its end date is flagged', () => {
+  const run = (o) => screen(base({ deal: { veteranBuyer: true, sellerNote: { amount: 120000, standby: 'full' }, buyerCash: 0, ...o } }));
+  assert.ok(has(run({ loanDate: '2027-01-15' }), 'Veteran buyer rule used')); assert.notEqual(run({ loanDate: '2027-01-15' }).verdict, 'restructure');
+  assert.ok(has(run({ loanDate: '2027-12-01' }), 'does not apply on this date')); assert.equal(run({ loanDate: '2027-12-01' }).verdict, 'restructure'); });

@@ -17,6 +17,7 @@ def documents(inp, res):
          ("Interim P&L and balance sheet, with the same period last year", "Required part of the lender's analysis"), ("Business bank statements, last two fiscal years plus the trailing 12 months", "Supports deposits and any cash proof"), ("Current debt schedule", "Shows which debt is paid off and which stays")]
     d += [(f"Support for add-back: {a['name']}", a["reason"] or "Attach the invoice, statement or payroll record") for a in res["earnings"]["addbacks"]]
     if inp["deal"].get("realEstateValue"): d.append(("Real estate appraisal and current lease", "Real estate is taken out of the price at appraised value"))
+    if inp["deal"].get("veteranBuyer"): d.append(("Proof of veteran status, and a table of who owns what after closing", "Veterans must own at least half for the wider equity rule"))
     if inp["deal"].get("sellerNote", {}).get("standby") == "full": d.append(("SBA Form 155 or lender equivalent, with a copy of the note", "Needed for a standby note to count as equity"))
     if any("books do not match" in f["title"] for f in res["flags"]): d.append(("Books-to-tax revenue reconciliation", "Explains the difference before the lender asks"))
     if any("bank deposits" in f["title"] for f in res["flags"]): d.append(("Deposit reconciliation by month", "Explains transfers, loans, sales tax and timing"))

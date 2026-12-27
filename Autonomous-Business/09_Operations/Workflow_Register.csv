@@ -1,8 +1,8 @@
 name,class,trigger,schedule,input,output,on_failure,cost,state
-Daily check,Scheduled; first run pending,Schedule,Weekdays KST,Tests and SBA page,Daily report,Report shows FAIL,Session usage,See Current_Status
+Daily check,Scheduled; first run pending,Schedule,Weekdays KST,"Tests, SBA page, SBA notices, CRM, orders",Daily report,Report shows FAIL,Session usage,See Current_Status
 Weekly review,Scheduled; first run pending,Schedule,Fridays KST,CRM and ledger,Weekly report,Repeat next run,Session usage,See Current_Status
 Build a report,Runs on request,Paid intake,None,Intake workbook,Memo and Excel,Stops with a list of errors,About $1.50,Working; tested
 Build the website,Runs on request,Content change,None,Site source,Static site,Refuses production build without owner details,0,Working; tested
 Send outreach,Needs approval,Owner approval,None,Batch file,Sent email,Not applicable,0,Not active
 Take payment,Needs approval,Order,None,Invoice,Payment,Not applicable,Provider fee,Not set up
-Follow-up reminders,Designed only,CRM date,Daily,CRM,Draft reply,Not applicable,0,Starts with first send
+Follow-up reminders,Scheduled; first run pending,Schedule,Weekdays KST,CRM,List in daily report,Not applicable,0,Tested; needs sent dates in the CRM

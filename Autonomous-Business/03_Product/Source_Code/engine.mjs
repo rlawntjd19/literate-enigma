@@ -1,10 +1,12 @@
 // PencilScreen rules engine. Pure functions, no I/O: the website and the paid report both import this file.
-// Rule source: SBA SOP 50 10 8.1 (Technical Policy Updates, effective 2026-10-01), Appendix 15.
+// Rule source: SBA SOP 50 10 8.1 (Technical Policy Updates, effective 2026-10-01), Appendix 15,
+// as revised by SBA Procedural Notice 5000-883564 (effective 2026-11-11).
 export const RULES = {
-  version: 'SOP 50 10 8.1 (effective 2026-10-01)',
+  version: 'SOP 50 10 8.1 (effective 2026-10-01), as revised by Procedural Notice 5000-883564',
   minDSC: { initial: 1.25, expansion: 1.15, buyout: 1.25, esop: 1.25 },
   equityPct: 0.10,
   limitedEquityShare: 0.5,
+  veteran: { limitedEquityShare: 1, from: '2026-11-11', until: '2027-09-30' }, // by date the SBA loan number is issued
   qoeThreshold: 3_000_000,
   internalValuationMax: 350_000,
   loanCap: 5_000_000,
@@ -28,6 +30,15 @@ export function creditType(d) {
   return d.type;
 }
 
+// Veterans owning at least half after closing may fill the whole injection from limited sources, for a limited time
+// (App. 15, C.2.a.ii.c). loanDate is the expected SBA loan number date; without one, today is used.
+export function veteranRule(d) {
+  if (!d.veteranBuyer) return 'no';
+  const on = given(d.loanDate) ? String(d.loanDate).slice(0, 10) : new Date().toISOString().slice(0, 10);
+  return on >= RULES.veteran.from && on <= RULES.veteran.until ? 'applies' : 'outside dates';
+}
+export const limitedShare = (d) => (veteranRule(d) === 'applies' ? RULES.veteran.limitedEquityShare : RULES.limitedEquityShare);
+
 export function annualPayment(principal, rate, years) {
   if (principal <= 0) return 0;
   const m = years * 12, r = rate / 12;
@@ -47,6 +58,7 @@ export function validate(input) {
     else if (typeof v === 'number' && !Number.isFinite(v)) e.push(`${p}${k} is not a number.`);
   });
   walk(input, '');
+  if (given(d.loanDate) && (!/^\d{4}-\d{2}-\d{2}/.test(String(d.loanDate)) || Number.isNaN(Date.parse(String(d.loanDate).slice(0, 10))))) e.push('Expected SBA loan approval date must look like 2027-03-01.');
   for (const k of ['workingCapital', 'closingCosts', 'realEstateValue', 'buyerCash', 'minorityEquity', 'existingDebtService'])
     if (n(d[k]) < 0) e.push(`${k} cannot be negative.`);
   if (n(d.sellerNote?.amount) < 0) e.push('Seller note cannot be negative.');
@@ -91,7 +103,7 @@ export function structure(deal) {
   const eqBase = creditType(deal) === 'buyout' ? price : uses;
   const required = deal.type === 'esop' ? 0 : RULES.equityPct * eqBase;
   const limited = (standby ? noteAmt : 0) + minority;
-  const limitedCounted = Math.min(limited, required * RULES.limitedEquityShare);
+  const limitedCounted = Math.min(limited, required * limitedShare(deal));
   const cashNeeded = required - limitedCounted;
   const cash = given(deal.buyerCash) ? n(deal.buyerCash) : cashNeeded;
   const loan = Math.max(0, uses - cash - noteAmt - minority);
@@ -102,7 +114,7 @@ export function structure(deal) {
   const noteTerm = note.interestOnly ? Math.min(n(note.termYears) || 10, 10) : n(note.termYears) || 10;
   const noteDS = standby ? 0 : annualPayment(noteAmt, n(note.rate), noteTerm);
   const existingDS = n(deal.existingDebtService);
-  return { price, uses, bpp, required, limited, limitedCounted, cashNeeded, cash, minority, noteAmt, standby, loan, term, loanDS, noteDS, existingDS, totalDS: loanDS + noteDS + existingDS };
+  return { price, uses, bpp, required, limitedShare: limitedShare(deal), limited, limitedCounted, cashNeeded, cash, minority, noteAmt, standby, loan, term, loanDS, noteDS, existingDS, totalDS: loanDS + noteDS + existingDS };
 }
 
 export function coverage(years, key, ds) {
@@ -175,9 +187,11 @@ function findFlags(input, s, E, cases, global, min) {
   if (s.loan > RULES.loanCap) add('blocker', '7(a) loan above the program maximum', `${$(s.loan)} is needed; the maximum is $5,000,000.`, '7(a) program limit');
   if (s.cash + 0.5 < s.cashNeeded) {
     const soft = ['expansion', 'buyout'].includes(creditType(d));
-    add(soft ? 'fix' : 'blocker', 'Buyer cash below the minimum', `${$(s.cashNeeded)} needed from unlimited sources; ${$(s.cash)} shown.` + (soft ? ' The lender may reduce or waive this if liquidity is adequate.' : ' For an Initial Acquisition this cannot be reduced or waived.'), 'App. 15, C.2.a');
+    add(soft ? 'fix' : 'blocker', 'Buyer cash below the minimum', `${$(s.cashNeeded)} needed from unlimited sources; ${$(s.cash)} shown.` + (soft ? ' The lender may reduce or waive this if liquidity is adequate, but then the loan cannot include permanent working capital.' : ' For an Initial Acquisition this cannot be reduced or waived.'), 'App. 15, C.2.a');
   }
-  if (s.limited > s.limitedCounted + 0.5 && s.required > 0) add('watch', 'Standby or minority money over the cap', `Only ${$(s.limitedCounted)} of ${$(s.limited)} counts, because limited sources may supply no more than half the required injection.`, 'App. 15, C.2.a');
+  if (s.limited > s.limitedCounted + 0.5 && s.required > 0) add('watch', 'Standby or minority money over the cap', `Only ${$(s.limitedCounted)} of ${$(s.limited)} counts, because limited sources may supply no more than ${limitedShare(d) === 1 ? 'the required injection' : 'half the required injection'}.` + (d.veteranBuyer ? '' : ' If veterans will own at least half of the business, they can supply all of it until September 30, 2027.'), 'App. 15, C.2.a');
+  if (veteranRule(d) === 'applies' && s.limited > 0) add('watch', 'Veteran buyer rule used', 'Standby notes and minority investors may supply the whole injection. Veterans must own at least 50% after closing, and the loan needs its SBA number by September 30, 2027. The lender must record veteran status, and may still ask for cash.', 'App. 15, C.2.a.ii.c; Notice 5000-883564');
+  if (veteranRule(d) === 'outside dates') add('fix', 'Veteran buyer rule does not apply on this date', 'It covers loans that receive an SBA loan number from November 11, 2026 through September 30, 2027. The usual limit of half is used here.', 'App. 15, C.2.a.ii.c; Notice 5000-883564');
   if (s.noteAmt > 0 && !s.standby) add('watch', 'Seller note counts as debt', `The note is not on full standby for the life of the 7(a) loan, so ${$(s.noteDS)} a year is in debt service and none of it counts as equity.`, 'App. 15, C.2');
   if (qoe(d, s)) add('fix', 'Lender Quality of Earnings required', `Business Purchase Price of ${$(s.bpp)} is at or above $3,000,000. The QoE must include a cash proof for the trailing 12 months and last two fiscal years, and cannot be prepared by or for the seller. Allow time for it.`, 'App. 15, C.1.b');
   if (s.bpp <= RULES.internalValuationMax) add('watch', 'Lender may value the business itself', 'Allowed at $350,000 or less, unless buyer and seller have a close relationship.', 'App. 15, C.1.a');

@@ -15,7 +15,7 @@ def build(inp, res, docs, path, sample=False):
     I.append(["Input", "Value"])
     put("price", "Total purchase price", d["price"]); put("re", "Real estate in price", d.get("realEstateValue") or 0); put("wc", "Working capital", d.get("workingCapital") or 0)
     put("cc", "Closing costs", d.get("closingCosts") or 0); put("rate", "7(a) interest rate", d["rate"], P); put("reterm", "Real estate term (years)", min(d.get("realEstateTermYears") or 25, 25), "0")
-    put("eq", "Minimum equity %", 0 if d["type"] == "esop" else 0.10, P); put("min", "Minimum DSC", res["min"], X); put("note", "Seller note", note.get("amount") or 0)
+    put("eq", "Minimum equity %", 0 if d["type"] == "esop" else 0.10, P); put("lim", "Share of equity that standby notes and minority investors can supply", res["structure"]["limitedShare"], P); put("min", "Minimum DSC", res["min"], X); put("note", "Seller note", note.get("amount") or 0)
     put("sb", "Seller note on full standby (1 = yes)", 1 if note.get("standby") == "full" else 0, "0"); put("nr", "Seller note rate", note.get("rate") or 0, P)
     nt = note.get("termYears") or 10; put("nt", "Seller note amortization used (years)", min(nt, 10) if note.get("interestOnly") else nt, "0")
     put("mi", "Minority equity", d.get("minorityEquity") or 0); put("ex", "Other yearly debt service", d.get("existingDebtService") or 0); put("rep", "Salary for the new owner", inp.get("replacementSalary") or 0)
@@ -45,7 +45,7 @@ def build(inp, res, docs, path, sample=False):
     def cl(k, lab, f, fmt=M): C.append([lab, f]); cr[k] = f"$B${C.max_row}"; C.cell(C.max_row, 2).number_format = fmt
     cl("uses", "Total project cost", f"={ref['price']}+{ref['wc']}+{ref['cc']}"); cl("bpp", "Business Purchase Price (excl. real estate)", f"={ref['price']}-{ref['re']}")
     cl("req", "Required equity injection", f"={ref['eq']}*" + (ref["price"] if res["creditType"] == "buyout" else cr["uses"]))
-    cl("lim", "Counted from standby note and minority equity (max half)", f"=MIN({ref['sb']}*{ref['note']}+{ref['mi']},{cr['req']}*0.5)"); cl("need", "Buyer cash needed", f"={cr['req']}-{cr['lim']}")
+    cl("lim", "Counted from standby note and minority equity (up to the limit)", f"=MIN({ref['sb']}*{ref['note']}+{ref['mi']},{cr['req']}*{ref['lim']})"); cl("need", "Buyer cash needed", f"={cr['req']}-{cr['lim']}")
     cl("cash", "Buyer cash used", f"=IF(ISBLANK({ref['cash']}),{cr['need']},{ref['cash']})"); cl("loan", "7(a) loan", f"=MAX(0,{cr['uses']}-{cr['cash']}-{ref['note']}-{ref['mi']})")
     cl("term", "7(a) term (years)", f"=IF({ref['re']}>0,ROUND(({ref['re']}*{ref['reterm']}+({cr['uses']}-{ref['re']})*10)/{cr['uses']},0),10)", "0")
     cl("ds1", "7(a) debt service, yearly", f"=-PMT({ref['rate']}/12,{cr['term']}*12,{cr['loan']})*12")
