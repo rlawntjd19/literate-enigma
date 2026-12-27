@@ -1,6 +1,6 @@
 name,class,trigger,schedule,input,output,on_failure,cost,state
-Daily check,Active when scheduled task is confirmed,Schedule,Weekdays KST,Tests and SBA page,Daily report,Report shows FAIL,Session usage,See Current_Status
-Weekly review,Active when scheduled task is confirmed,Schedule,Fridays KST,CRM and ledger,Weekly report,Repeat next run,Session usage,See Current_Status
+Daily check,Scheduled; first run pending,Schedule,Weekdays KST,Tests and SBA page,Daily report,Report shows FAIL,Session usage,See Current_Status
+Weekly review,Scheduled; first run pending,Schedule,Fridays KST,CRM and ledger,Weekly report,Repeat next run,Session usage,See Current_Status
 Build a report,Runs on request,Paid intake,None,Intake workbook,Memo and Excel,Stops with a list of errors,About $1.50,Working; tested
 Build the website,Runs on request,Content change,None,Site source,Static site,Refuses production build without owner details,0,Working; tested
 Send outreach,Needs approval,Owner approval,None,Batch file,Sent email,Not applicable,0,Not active

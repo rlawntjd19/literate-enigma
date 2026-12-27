@@ -3,7 +3,7 @@
 This repository is **public**. Prospects, CRM, outreach, strategy, finance and reports are git-ignored and backed up outside git. Never force-add them, and never commit names, emails, client files or secrets.
 
 ## Start of each session
-1. If `Autonomous-Business/00_Executive/` is missing, restore the latest private backup from the owner's Google Drive folder "PencilScreen (private)" into `Autonomous-Business/`.
+1. If `Autonomous-Business/00_Executive/` is missing, restore the newest `PencilScreen_workspace_*.zip` from the owner's Google Drive folder "PencilScreen (private)". It holds the whole repository, including git history.
 2. Read `00_Executive/Current_Status.md`, `Next_Actions.md` and `Approval_Queue.md`.
 3. Run `python 09_Operations/Automation/daily.py`.
 
