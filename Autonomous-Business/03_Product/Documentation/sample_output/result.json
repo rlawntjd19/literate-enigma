@@ -1,0 +1,257 @@
+{
+ "ok": true,
+ "rules": "SOP 50 10 8.1 (effective 2026-10-01)",
+ "creditType": "initial",
+ "min": 1.25,
+ "structure": {
+  "price": 1650000,
+  "uses": 1785000,
+  "bpp": 1650000,
+  "required": 178500,
+  "limited": 165000,
+  "limitedCounted": 89250,
+  "cashNeeded": 89250,
+  "cash": 89250,
+  "minority": 0,
+  "noteAmt": 165000,
+  "standby": true,
+  "loan": 1530750,
+  "term": 10,
+  "loanDS": 245297.79254745092,
+  "noteDS": 0,
+  "existingDS": 0,
+  "totalDS": 245297.79254745092
+ },
+ "earnings": {
+  "years": [
+   {
+    "label": "FY2023",
+    "revenue": 1980000,
+    "reported": 173000,
+    "comp": 47000,
+    "rent": 0,
+    "buyerEbitda": 0,
+    "marketed": 311200,
+    "documented": 254200,
+    "strict": 241000
+   },
+   {
+    "label": "FY2024",
+    "revenue": 2145000,
+    "reported": 189500,
+    "comp": 53000,
+    "rent": 0,
+    "buyerEbitda": 0,
+    "marketed": 321800,
+    "documented": 278800,
+    "strict": 264900
+   },
+   {
+    "label": "FY2025",
+    "revenue": 2290000,
+    "reported": 200000,
+    "comp": 56000,
+    "rent": 0,
+    "buyerEbitda": 0,
+    "marketed": 363900,
+    "documented": 294400,
+    "strict": 279800
+   }
+  ],
+  "addbacks": [
+   {
+    "name": "Owner family health insurance",
+    "category": "personal",
+    "evidence": "A",
+    "amounts": [
+     21000,
+     22400,
+     23800
+    ],
+    "document": "Premium statements",
+    "documented": true,
+    "strict": true,
+    "reason": ""
+   },
+   {
+    "name": "Personal vehicle and fuel",
+    "category": "personal",
+    "evidence": "B",
+    "amounts": [
+     13200,
+     13900,
+     14600
+    ],
+    "document": "GL detail only",
+    "documented": true,
+    "strict": false,
+    "reason": "Partly documented; excluded from the strict case."
+   },
+   {
+    "name": "Legal settlement",
+    "category": "one_time",
+    "evidence": "A",
+    "amounts": [
+     18000,
+     0,
+     22000
+    ],
+    "document": "Attorney invoices",
+    "documented": false,
+    "strict": false,
+    "reason": "Labelled one-time but appears in 2 fiscal years."
+   },
+   {
+    "name": "Cash jobs not on the books",
+    "category": "unreported_cash",
+    "evidence": "C",
+    "amounts": [
+     30000,
+     32000,
+     35000
+    ],
+    "document": null,
+    "documented": false,
+    "strict": false,
+    "reason": "Income that is not on the tax return cannot be verified against IRS transcripts."
+   },
+   {
+    "name": "Travel, owner says personal",
+    "category": "personal",
+    "evidence": "C",
+    "amounts": [
+     9000,
+     11000,
+     12500
+    ],
+    "document": null,
+    "documented": false,
+    "strict": false,
+    "reason": "No supporting document."
+   }
+  ]
+ },
+ "cases": {
+  "marketed": {
+   "last": 363900,
+   "avg2": 342850,
+   "dscLast": 1.483502954595918,
+   "dscAvg2": 1.3976888925067614,
+   "bestEarnings": 363900,
+   "dsc": 1.483502954595918,
+   "basis": "last fiscal year",
+   "pass": true,
+   "maxPrice": 1986000,
+   "equityGap": 0,
+   "cushion": 57277.75931568636
+  },
+  "documented": {
+   "last": 294400,
+   "avg2": 286600,
+   "dscLast": 1.200173865988014,
+   "dscAvg2": 1.1683757812233857,
+   "bestEarnings": 294400,
+   "dsc": 1.200173865988014,
+   "basis": "last fiscal year",
+   "pass": false,
+   "maxPrice": 1578000,
+   "equityGap": 61017.083711077925,
+   "cushion": -12222.240684313641
+  },
+  "strict": {
+   "last": 279800,
+   "avg2": 272350,
+   "dscLast": 1.1406543739926844,
+   "dscAvg2": 1.1102831263649307,
+   "bestEarnings": 279800,
+   "dsc": 1.1406543739926844,
+   "basis": "last fiscal year",
+   "pass": false,
+   "maxPrice": 1492000,
+   "equityGap": 133904.65360855847,
+   "cushion": -26822.24068431364
+  }
+ },
+ "stress": [
+  {
+   "earnings": 0,
+   "dsc": [
+    1.200173865988014,
+    1.1516219950006394,
+    1.1059216644485015
+   ]
+  },
+  {
+   "earnings": -0.1,
+   "dsc": [
+    1.0801564793892124,
+    1.0364597955005754,
+    0.9953294980036512
+   ]
+  },
+  {
+   "earnings": -0.2,
+   "dsc": [
+    0.9601390927904111,
+    0.9212975960005115,
+    0.8847373315588012
+   ]
+  }
+ ],
+ "global": {
+  "dsc": 1.1683245695200994,
+  "pass": true
+ },
+ "flags": [
+  {
+   "level": "fix",
+   "title": "Coverage depends on unsupported add-backs",
+   "detail": "Coverage falls from 1.48x as marketed to 1.20x on supported earnings. Document the excluded items or reprice.",
+   "cite": "App. 15, C.2.b (Adjusted DSC)"
+  },
+  {
+   "level": "fix",
+   "title": "Add-back: Legal settlement",
+   "detail": "Labelled one-time but appears in 2 fiscal years.",
+   "cite": "App. 15, C.2.b"
+  },
+  {
+   "level": "fix",
+   "title": "Add-back: Cash jobs not on the books",
+   "detail": "Income that is not on the tax return cannot be verified against IRS transcripts.",
+   "cite": "App. 15, C.2.b"
+  },
+  {
+   "level": "fix",
+   "title": "Add-back: Travel, owner says personal",
+   "detail": "No supporting document.",
+   "cite": "App. 15, C.2.b"
+  },
+  {
+   "level": "fix",
+   "title": "FY2025: books do not match the tax return",
+   "detail": "Revenue on the P&L is 3.1% above the return. Prepare a reconciliation.",
+   "cite": "PencilScreen tolerance: 2%"
+  },
+  {
+   "level": "watch",
+   "title": "Standby or minority money over the cap",
+   "detail": "Only $89,250 of $165,000 counts, because limited sources may supply no more than half the required injection.",
+   "cite": "App. 15, C.2.a"
+  },
+  {
+   "level": "watch",
+   "title": "Independent valuation required",
+   "detail": "Ordered by and prepared for the lender. A valuation prepared for the buyer or seller cannot be used.",
+   "cite": "App. 15, C.1.a"
+  },
+  {
+   "level": "watch",
+   "title": "Add-back: Personal vehicle and fuel",
+   "detail": "Partly documented; excluded from the strict case.",
+   "cite": "App. 15, C.2.b"
+  }
+ ],
+ "verdict": "marketed_only",
+ "qoeRequired": false
+}

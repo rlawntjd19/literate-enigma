@@ -1,0 +1,35 @@
+<section class="band yel"><h1>Will the SBA lender’s math support your price?</h1>
+<p>For business brokers. Since October 2026, most acquisitions need 1.25x coverage on past earnings, and forecasts rarely count. Test your deal here.</p>
+<div class="tool"><form id="deal" autocomplete="off">
+<label class="w" for="type">Type of deal<select id="type"><option value="initial">Initial Acquisition, the default (1.25x)</option><option value="expansion">Expansion, same industry group (1.15x)</option><option value="buyout">Owner or partner buyout (1.25x)</option></select></label>
+<label for="price">Purchase price<input id="price" inputmode="decimal" value="1,650,000"></label><label for="re">Real estate included<input id="re" inputmode="decimal" value="0"></label>
+<label for="e2">EBITDA, last year<small>From the tax return</small><input id="e2" inputmode="decimal" value="200,000"></label><label for="e1">EBITDA, year before<input id="e1" inputmode="decimal" value="189,500"></label>
+<label for="comp">Seller’s pay, yearly<input id="comp" inputmode="decimal" value="151,000"></label><label for="sal">New owner’s salary<input id="sal" inputmode="decimal" value="95,000"></label>
+<label for="good">Add-backs with documents<input id="good" inputmode="decimal" value="38,400"></label><label for="soft">Add-backs without<input id="soft" inputmode="decimal" value="69,500"></label>
+<label for="wc">Working capital<input id="wc" inputmode="decimal" value="75,000"></label><label for="cc">Closing costs<input id="cc" inputmode="decimal" value="60,000"></label>
+<label for="rate">Loan rate, %<input id="rate" inputmode="decimal" value="10.25"></label><label for="cash">Buyer cash<small>Blank uses the minimum</small><input id="cash" inputmode="decimal" value=""></label>
+<label for="note">Seller note<input id="note" inputmode="decimal" value="165,000"></label><label for="sb">Note payments<select id="sb"><option value="full">None until the SBA loan is paid</option><option value="none">Paid monthly, 6% for 10 years</option></select></label>
+<label class="ck" for="earn"><input id="earn" type="checkbox">Earnout</label><label class="ck" for="stay"><input id="stay" type="checkbox">Seller stays employed</label>
+<button class="btn q w" type="button" id="reset">Reset to the example</button></form>
+<div class="out" aria-live="polite"><p class="err" id="msg"></p><div id="res"><div><h2 id="vt"></h2><p id="vs"></p></div><div id="ch"></div>
+<div class="key"><div><span>Highest price that pencils</span><b id="mp"></b></div><div><span>Extra equity at this price</span><b id="gap"></b></div><div><span>Least buyer cash</span><b id="cn"></b></div></div><ul class="f" id="fl"></ul></div>
+<p style="font-size:14px;color:var(--mut)">The example is fictional. Your numbers stay in this browser. A screen, not a loan decision.</p></div></div></section>
+<section class="band" id="report"><h2>The full report shows what to fix before the lender finds it</h2><div class="cols">
+<div><h3>Every add-back graded</h3><p>You mark what paperwork each one has. We flag repeat “one-time” costs and unreported cash, then run three versions of coverage.</p></div>
+<div><h3>Books, tax and bank compared</h3><p>We compare revenue on the P&amp;L, the tax return and your deposit totals for three years, and show each gap.</p></div>
+<div><h3>A price you can defend</h3><p>You get the highest price that still clears, the equity needed at today’s price, and a stress test on earnings and rates.</p></div>
+<div><h3>A document list for the seller</h3><p>The list is written for your deal, with the reason each item matters and the SBA section behind it.</p></div></div>
+<p style="margin-top:24px"><a class="btn" href="sample-report.html">See a sample report</a></p></section>
+<section class="band soft" id="pricing"><h2>One fixed price per deal</h2><p>PDF memo and Excel workbook with live formulas, within two business days of a complete intake.</p><div class="cols">
+<div class="price"><h3>First report</h3><b class="n">$@pilot@</b><p>For a new client’s first deal.</p><ul><li>Everything in the full report</li><li>One revision within 14 days</li></ul>@order@</div>
+<div class="price"><h3>Single deal</h3><b class="n">$@single@</b><p>For one listing.</p><ul><li>One deal at one structure</li><li>One revision within 14 days</li></ul>@order@</div>
+<div class="price"><h3>Broker desk</h3><b class="n">$@monthly@ a month</b><p>For brokers who list regularly.</p><ul><li>Up to @monthlyReports@ reports a month</li><li>Cancel any time</li></ul>@order@</div></div><p style="margin-top:22px">@orderline@</p></section>
+<section class="band" id="rules"><h2>What the SBA minimums look like now</h2><div class="scroll"><table class="stack"><thead><tr><th>Deal type</th><th>Coverage</th><th>Equity</th><th>Quality of Earnings report</th></tr></thead><tbody>
+<tr><td>Initial Acquisition</td><td>1.25x</td><td>10%, cannot be waived</td><td>At $3 million and up</td></tr><tr><td>Business Expansion</td><td>1.15x</td><td>10%, lender may reduce</td><td>At $3 million and up</td></tr><tr><td>Owner Buyout</td><td>1.25x</td><td>10% of price, lender may reduce</td><td>Not required, unless the incoming owner has worked there under 24 months and takes control</td></tr></tbody></table></div>
+<p style="margin-top:14px">Source: <a href="@sop@">SBA SOP 50 10 8.1, Appendix 15</a>. Lenders can set stricter standards.</p><h3 style="margin-top:28px">Guides</h3><div class="cols">@guides@</div></section>
+<section class="band soft" id="faq"><h2>Questions brokers ask</h2>
+<details><summary>My lender prequalifies listings for free. Why pay for this?</summary><p>If your lender turns files around quickly and tells you exactly what to fix, use them. This is for the step before that: cleaning up add-backs and price while you still control the story, without tying the listing to one bank.</p></details>
+<details><summary>Can the lender use this as its Quality of Earnings report?</summary><p>No. At $3 million and above the lender needs its own independent report, and it cannot be prepared by or for the seller. Ours helps you get ready for it.</p></details>
+<details><summary>Is it a valuation?</summary><p>No. It tests what price the cash flow can finance. The lender still needs its own valuation.</p></details>
+<details><summary>What do you need from me?</summary><p>Our intake workbook, with three years of tax return figures, add-backs by year, and the proposed terms. Most of it comes straight off your recast. If you also send the add-back documents, we compare your grades with them and the report says so. If you don’t, the report says the grades are yours.</p></details>
+<details><summary>How are confidential listings handled?</summary><p>Use a code name. Leave out customer names and full account numbers. Source files are deleted 30 days after delivery.</p></details></section>

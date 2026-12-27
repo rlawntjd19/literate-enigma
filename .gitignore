@@ -1,0 +1,14 @@
+# This repository is public. Commercially sensitive files stay out of it.
+Autonomous-Business/00_Executive/
+Autonomous-Business/01_Research/
+Autonomous-Business/02_Strategy/
+Autonomous-Business/06_Sales/
+Autonomous-Business/08_Finance/
+Autonomous-Business/12_Reporting/
+Autonomous-Business/14_Experiments/
+Autonomous-Business/09_Operations/Logs/
+Autonomous-Business/13_Backups/
+orders/
+.env*
+__pycache__/
+.pytest_cache/

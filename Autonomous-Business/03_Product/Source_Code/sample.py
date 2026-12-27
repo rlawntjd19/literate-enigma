@@ -1,0 +1,9 @@
+"""Fictional deal used for the public sample and for tests."""
+SAMPLE = {"deal": {"name": "Project Copperline", "industry": "HVAC service", "type": "initial", "price": 1650000, "realEstateValue": 0, "workingCapital": 75000, "closingCosts": 60000, "rate": 0.1025,
+  "sellerNote": {"amount": 165000, "standby": "full", "rate": 0.06, "termYears": 10, "interestOnly": False}, "earnout": False, "sellerStays": False, "consultingMonths": 6, "specialPurpose": False},
+ "replacementSalary": 95000, "ttmRevenue": 2310000, "buyer": {"personalObligations": 88000, "otherIncome": 0},
+ "years": [{"label": "FY2023", "revenue": 1980000, "netIncome": 118000, "interest": 14000, "taxes": 0, "depreciation": 41000, "amortization": 0, "ownerComp": 142000, "booksRevenue": 1984000, "deposits": 2011000},
+  {"label": "FY2024", "revenue": 2145000, "netIncome": 131000, "interest": 12500, "taxes": 0, "depreciation": 46000, "amortization": 0, "ownerComp": 148000, "booksRevenue": 2150000, "deposits": 2168000},
+  {"label": "FY2025", "revenue": 2290000, "netIncome": 137000, "interest": 11000, "taxes": 0, "depreciation": 52000, "amortization": 0, "ownerComp": 151000, "booksRevenue": 2362000, "deposits": 2301000}],
+ "addbacks": [{"name": "Owner family health insurance", "category": "personal", "evidence": "A", "amounts": [21000, 22400, 23800], "document": "Premium statements"}, {"name": "Personal vehicle and fuel", "category": "personal", "evidence": "B", "amounts": [13200, 13900, 14600], "document": "GL detail only"},
+  {"name": "Legal settlement", "category": "one_time", "evidence": "A", "amounts": [18000, 0, 22000], "document": "Attorney invoices"}, {"name": "Cash jobs not on the books", "category": "unreported_cash", "evidence": "C", "amounts": [30000, 32000, 35000], "document": None}, {"name": "Travel, owner says personal", "category": "personal", "evidence": "C", "amounts": [9000, 11000, 12500], "document": None}]}
