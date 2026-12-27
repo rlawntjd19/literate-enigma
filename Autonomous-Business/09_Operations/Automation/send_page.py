@@ -6,7 +6,8 @@ import html, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 cfg = json.loads((ROOT / "05_Website/Source_Code/config.json").read_text())
-sender = json.loads((ROOT / "06_Sales/sender.json").read_text())["postal_address"]  # private file
+who = json.loads((ROOT / "06_Sales/sender.json").read_text())  # private file
+sender = who["postal_address"]
 ADDRESS = "[Postal address required by CAN-SPAM]"
 batch, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 mails = []
@@ -27,7 +28,7 @@ ol{{list-style:none;padding:0;margin:0}}li{{display:grid;grid-template-columns:1
 .btn{{background:#f6be1a;color:#23252b;font-weight:650;text-decoration:none;padding:.6rem .9rem;white-space:nowrap}}.btn[aria-disabled=true]{{background:var(--s);color:var(--m)}}pre{{white-space:pre-wrap;font:inherit;background:var(--s);padding:1rem;overflow-wrap:anywhere}}summary{{cursor:pointer;padding:.3rem 0}}
 :focus-visible{{outline:3px solid #f6be1a;outline-offset:2px}}.day{{font-size:1.2rem;margin:2rem 0 .5rem}}@media(max-width:480px){{li{{grid-template-columns:1fr}}.act{{display:flex;justify-content:space-between;align-items:center}}}}</style></head><body><main>
 <h1>{len(mails)} emails, ready to send</h1><p>Each button opens a finished email from <b>{html.escape(cfg['contactEmail'])}</b>. Check it, then press Send in Gmail. Sign in to that mailbox first.</p>
-<form><label for="name">Your name, as brokers will see it<input id="name" autocomplete="name" required></label><label for="addr">Postal address where you can receive mail<input id="addr" value="{html.escape(sender)}"></label></form>
+<form><label for="name">Your name, as brokers will see it<input id="name" autocomplete="name" required value="{html.escape(who.get("sender_name", ""))}"></label><label for="addr">Postal address where you can receive mail<input id="addr" value="{html.escape(sender)}"></label></form>
 <p class="hint" id="state" aria-live="polite"></p><h2 class="day">Day 1</h2><ol>{rows.split('<li data-i="' + str(half) + '"')[0]}</ol><h2 class="day">Day 2</h2><ol>{'<li data-i="' + str(half) + '"' + rows.split('<li data-i="' + str(half) + '"')[1] if len(mails) > half else ''}</ol>
 </main><script>const D={data},K='ps-send-1',$=i=>document.getElementById(i),L=[...document.querySelectorAll('li')];let S={{}};try{{S=JSON.parse(localStorage.getItem(K))||{{}}}}catch{{}}
 if(S.name)$('name').value=S.name;if(S.addr)$('addr').value=S.addr;S.sent=S.sent||[];
@@ -37,4 +38,6 @@ if(ok){{k.href=url;k.removeAttribute('aria-disabled')}}else{{k.removeAttribute('
 document.querySelector('form').addEventListener('submit',e=>e.preventDefault());document.querySelector('form').addEventListener('input',draw);L.forEach(li=>li.querySelector('input').addEventListener('change',e=>{{const i=+li.dataset.i;S.sent=S.sent.filter(x=>x!==i);if(e.target.checked)S.sent.push(i);draw()}}));draw()</script></body></html>"""
 out.mkdir(parents=True, exist_ok=True)
 (out / "index.html").write_text(page)
+final = [{**m, "body": m["body"].replace("[Sender name]", who["sender_name"]).replace(ADDRESS, sender)} for m in mails]
+(out / "final.json").write_text(json.dumps(final, indent=1))
 print(len(mails), "emails")
