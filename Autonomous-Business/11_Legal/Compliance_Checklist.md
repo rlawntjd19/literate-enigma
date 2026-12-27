@@ -3,7 +3,8 @@
 | Requirement | State | Needed before |
 |---|---|---|
 | Legal seller name and address on site and invoices | Missing | First sale |
-| Business registration and tax treatment confirmed by an accountant | Missing | First sale |
+| Business registration in South Korea, within 20 days of starting business | Not done | First sale |
+| Zero-rated VAT on services to US clients: business category, reciprocity and how payment arrives | Ask the National Tax Service (126) | First invoice |
 | Terms, privacy and refund pages reviewed by a professional | Drafts only | Public launch |
 | Accurate sender, postal address and opt-out in commercial email | Written into templates; address missing | First email |
 | Opt-outs honoured quickly | Process written; same day | First email |
